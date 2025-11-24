@@ -1,0 +1,16 @@
+version: '3.8'
+
+# Development override - use with: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  backend:
+    volumes:
+      - ./Backend:/app
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+
+  frontend:
+    volumes:
+      - ./Frontend/src:/app/src
+    environment:
+      - CHOKIDAR_USEPOLLING=true
