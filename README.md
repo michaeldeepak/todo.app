@@ -1,6 +1,14 @@
 # Todo Application
 
-A full-stack todo application built with .NET 8 Web API backend and React frontend, with Docker support and comprehensive automated testing.
+A full-stack todo application built with .NET 8 Web API backend and React frontend, with Docker support, comprehensive testing, and CI/CD pipelines.
+
+## Build Status
+
+![Backend CI](https://github.com/YOUR-USERNAME/TodoApp/workflows/Backend%20CI%2FCD/badge.svg)
+![Frontend CI](https://github.com/YOUR-USERNAME/TodoApp/workflows/Frontend%20CI%2FCD/badge.svg)
+![Integration Tests](https://github.com/YOUR-USERNAME/TodoApp/workflows/Full%20Stack%20CI%2FCD/badge.svg)
+
+> **Note**: Replace `YOUR-USERNAME` with your GitHub username in the badges above
 
 ## Features
 
@@ -11,7 +19,8 @@ A full-stack todo application built with .NET 8 Web API backend and React fronte
 - ✅ Statistics dashboard
 - ✅ Responsive design
 - ✅ Docker support for easy deployment
-- ✅ **26 Automated Playwright tests**
+- ✅ Automated CI/CD with GitHub Actions
+- ✅ Comprehensive test coverage
 
 ## Technology Stack
 
@@ -27,50 +36,50 @@ A full-stack todo application built with .NET 8 Web API backend and React fronte
 - Modern CSS with animations
 - Responsive design
 
-### Testing
-- Playwright (26 automated tests)
-- MCP Docker Browser support
-- CI/CD ready
-
 ### DevOps
 - Docker & Docker Compose
 - Multi-stage builds
 - Nginx for frontend serving
+- GitHub Actions CI/CD
+- Automated testing
+- Dependabot integration
 
 ## Project Structure
 
 ```
 TodoApp/
-├── Backend/
-│   ├── Controllers/
-│   │   └── TodosController.cs
-│   ├── Data/
-│   │   └── TodoContext.cs
-│   ├── Models/
-│   │   └── TodoItem.cs
-│   ├── Program.cs
-│   ├── TodoApp.csproj
-│   └── Dockerfile
-├── Frontend/
-│   ├── public/
-│   │   └── index.html
-│   ├── src/
-│   │   ├── App.js
-│   │   ├── App.css
-│   │   ├── index.js
-│   │   └── index.css
-│   ├── package.json
-│   ├── Dockerfile
-│   └── nginx.conf
-├── tests/
-│   ├── e2e/
-│   │   ├── todo.spec.js
-│   │   └── advanced-todo.spec.js
-│   ├── playwright.config.js
-│   ├── run-tests.bat
-│   ├── run-tests.ps1
-│   └── README.md
-└── docker-compose.yml
+├── Backend/                    # .NET 8 Web API
+│   ├── Controllers/           # API Controllers
+│   ├── Data/                  # Database Context
+│   ├── Models/                # Data Models
+│   ├── Program.cs             # Application Entry Point
+│   ├── TodoApp.csproj         # Project File
+│   └── Dockerfile             # Backend Docker Image
+├── Frontend/                  # React Application
+│   ├── public/                # Static Files
+│   ├── src/                   # React Components
+│   ├── package.json          # Node Dependencies
+│   ├── Dockerfile            # Frontend Docker Image
+│   └── nginx.conf            # Nginx Configuration
+├── .github/                   # GitHub Configuration
+│   ├── workflows/            # CI/CD Pipelines
+│   │   ├── backend-ci.yml
+│   │   ├── frontend-ci.yml
+│   │   ├── ci-cd.yml
+│   │   ├── docker-publish.yml
+│   │   ├── pr-checks.yml
+│   │   ├── dependency-update.yml
+│   │   └── cleanup.yml
+│   ├── ISSUE_TEMPLATE/       # Issue Templates
+│   ├── dependabot.yml        # Dependabot Config
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   ├── WORKFLOWS.md          # Workflow Documentation
+│   └── GITHUB_ACTIONS_SETUP.md
+├── docker-compose.yml        # Docker Orchestration
+├── TodoApp.sln               # Visual Studio Solution
+├── README.md                 # This file
+├── QUICKSTART.md             # Quick Start Guide
+└── PROJECT_SUMMARY.md        # Project Overview
 ```
 
 ## Getting Started
@@ -145,53 +154,44 @@ The API will be available at http://localhost:5000
 
 The app will open at http://localhost:3000
 
-## Running Tests
+## CI/CD Pipeline
 
-### Quick Start
+This project includes comprehensive GitHub Actions workflows for continuous integration and deployment.
 
-```bash
-cd tests
-.\run-tests.bat    # Windows
-# or
-.\run-tests.ps1   # PowerShell
-```
+### Quick Setup
 
-### Manual Test Execution
+1. **Push to GitHub**:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin https://github.com/YOUR-USERNAME/TodoApp.git
+   git push -u origin main
+   ```
 
-```bash
-cd tests
-npm install
-npx playwright install
+2. **Configure Docker Hub** (optional):
+   - Go to Settings > Secrets and variables > Actions
+   - Add `DOCKER_USERNAME` and `DOCKER_PASSWORD`
 
-# Run all tests
-npm test
+3. **Workflows run automatically** on:
+   - Every push to main/develop
+   - Every pull request
+   - Weekly (dependency updates)
+   - Daily (cleanup)
 
-# Interactive UI mode (recommended)
-npm run test:ui
+See [GitHub Actions Setup Guide](.github/GITHUB_ACTIONS_SETUP.md) for detailed instructions.
 
-# Headed mode (visible browser)
-npm run test:headed
+### Available Workflows
 
-# Debug mode
-npm run test:debug
+- **Backend CI/CD**: Builds, tests, and publishes backend
+- **Frontend CI/CD**: Builds, tests, and publishes frontend
+- **Full Stack CI/CD**: Integration tests and deployment
+- **Docker Publish**: Multi-platform Docker builds
+- **PR Checks**: Automated pull request validation
+- **Dependency Updates**: Weekly dependency checks
+- **Cleanup**: Removes old artifacts and caches
 
-# View report
-npm run report
-```
-
-### Test Coverage
-
-- **26 Automated Tests** covering:
-  - Application loading
-  - Todo CRUD operations
-  - Toggle completion
-  - Statistics updates
-  - Edge cases (long text, special characters)
-  - Responsive design
-  - Keyboard accessibility
-  - And more...
-
-See `tests/README.md` and `tests/TESTING_SUMMARY.md` for complete details.
+See [Workflows Documentation](.github/WORKFLOWS.md) for complete details.
 
 ## API Endpoints
 
@@ -219,17 +219,23 @@ See `tests/README.md` and `tests/TESTING_SUMMARY.md` for complete details.
 - Axios for HTTP requests
 - CSS animations for smooth UX
 
-### Testing
-- Playwright for E2E testing
-- MCP Docker Browser support
-- Comprehensive test coverage
-
 ## Docker Images
 
-The application uses multi-stage Docker builds for optimized image sizes:
+Docker images are automatically published to:
 
-- **Backend**: Based on `mcr.microsoft.com/dotnet/aspnet:8.0`
-- **Frontend**: Based on `nginx:alpine` with React build
+- **GitHub Container Registry**:
+  - `ghcr.io/YOUR-USERNAME/todoapp/backend:latest`
+  - `ghcr.io/YOUR-USERNAME/todoapp/frontend:latest`
+
+- **Docker Hub** (if configured):
+  - `YOUR-USERNAME/todoapp-backend:latest`
+  - `YOUR-USERNAME/todoapp-frontend:latest`
+
+Pull and run:
+```bash
+docker pull ghcr.io/YOUR-USERNAME/todoapp/backend:latest
+docker pull ghcr.io/YOUR-USERNAME/todoapp/frontend:latest
+```
 
 ## Troubleshooting
 
@@ -250,19 +256,32 @@ If you encounter CORS errors, ensure the backend CORS policy includes your front
 - Check browser console for errors
 - Ensure backend is running and accessible
 
-### Test Issues
-- Ensure application is running before tests
-- Install Playwright browsers: `npx playwright install`
-- See `tests/README.md` for detailed troubleshooting
+### CI/CD Issues
+- Check GitHub Actions tab for workflow runs
+- Verify secrets are configured correctly
+- See [Workflows Documentation](.github/WORKFLOWS.md)
 
 ## Documentation
 
 - **README.md** (this file) - Main documentation
 - **QUICKSTART.md** - Quick start guide
 - **PROJECT_SUMMARY.md** - Project overview
-- **tests/README.md** - Testing documentation
-- **tests/TESTING_SUMMARY.md** - Test coverage details
-- **tests/MCP_BROWSER_TESTS.md** - MCP browser testing guide
+- **.github/GITHUB_ACTIONS_SETUP.md** - CI/CD quick setup
+- **.github/WORKFLOWS.md** - Complete workflow documentation
+- **.github/PULL_REQUEST_TEMPLATE.md** - PR template
+- **.github/ISSUE_TEMPLATE/** - Issue templates
+
+## Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+See the [Pull Request Template](.github/PULL_REQUEST_TEMPLATE.md) for details.
 
 ## Future Enhancements
 
@@ -274,13 +293,20 @@ If you encounter CORS errors, ensure the backend CORS policy includes your front
 - [ ] User profiles and preferences
 - [ ] Dark mode toggle
 - [ ] Export/import functionality
-- [ ] Visual regression testing
-- [ ] Performance testing
+- [ ] Kubernetes deployment manifests
+- [ ] Monitoring and logging integration
 
 ## License
 
 This project is open source and available under the MIT License.
 
-## Contributing
+## Support
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+- 📚 [Documentation](.github/WORKFLOWS.md)
+- 🐛 [Report Bug](.github/ISSUE_TEMPLATE/bug_report.yml)
+- ✨ [Request Feature](.github/ISSUE_TEMPLATE/feature_request.yml)
+- 💬 [Discussions](https://github.com/YOUR-USERNAME/TodoApp/discussions)
+
+---
+
+Made with ❤️ using .NET 8, React, and GitHub Actions

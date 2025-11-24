@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📚 Documentation
+    url: https://github.com/your-username/TodoApp/wiki
+    about: Check the documentation for help and guides
+  - name: 💬 Discussions
+    url: https://github.com/your-username/TodoApp/discussions
+    about: Ask questions and discuss ideas with the community
+  - name: 🔒 Security Issue
+    url: https://github.com/your-username/TodoApp/security/advisories/new
+    about: Report a security vulnerability privately
