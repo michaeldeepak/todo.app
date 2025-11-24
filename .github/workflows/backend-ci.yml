@@ -76,7 +76,7 @@ jobs:
       continue-on-error: true
       
     - name: Security scan
-      uses: anchore/scan-action@v3
+      uses: anchore/scan-action@v7
       with:
         path: ./Backend
         fail-build: false
